@@ -58,6 +58,8 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 
 
 #loadingScreen{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:radial-gradient(ellipse at center,#251006 0%,#090604 42%,#020202 100%);overflow:hidden}
+.load-orbit{position:absolute;width:min(76vw,560px);aspect-ratio:1;border:1px solid #ff76251b;border-radius:50%;animation:orbit 18s linear infinite}.load-orbit:before,.load-orbit:after{content:"";position:absolute;inset:12%;border:1px dashed #ff9c4a22;border-radius:50%}.load-orbit:after{inset:26%;border-style:solid;border-color:#ff76251c}
+.load-particles{position:absolute;inset:0;pointer-events:none}.load-particles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ff9a52;box-shadow:0 0 12px 3px #ff6b1d88;animation:particleFloat 4s ease-in-out infinite}.load-particles i:nth-child(1){left:16%;top:22%}.load-particles i:nth-child(2){left:78%;top:18%;animation-delay:-1.2s}.load-particles i:nth-child(3){left:84%;top:68%;animation-delay:-2s}.load-particles i:nth-child(4){left:22%;top:76%;animation-delay:-2.8s}.load-particles i:nth-child(5){left:50%;top:12%;animation-delay:-1.6s}.load-particles i:nth-child(6){left:68%;top:84%;animation-delay:-.8s}.load-particles i:nth-child(7){left:9%;top:52%;animation-delay:-3s}.load-particles i:nth-child(8){left:91%;top:45%;animation-delay:-2.3s}.load-particles i:nth-child(9){left:37%;top:88%;animation-delay:-1s}.load-particles i:nth-child(10){left:62%;top:8%;animation-delay:-3.4s}.load-particles i:nth-child(11){left:30%;top:10%;animation-delay:-2.6s}.load-particles i:nth-child(12){left:72%;top:40%;animation-delay:-.2s}
 #loadingScreen.active{display:grid;animation:loadFade .45s ease both}
 #loadingScreen:before,#loadingScreen:after{content:"";position:absolute;width:min(75vw,520px);aspect-ratio:1;border:1px solid #ff76251c;border-radius:50%;animation:orbit 9s linear infinite}
 #loadingScreen:after{width:min(58vw,390px);border-color:#ffb36b24;animation-direction:reverse;animation-duration:6s}
@@ -66,14 +68,14 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 .load-mark svg{width:88px;height:88px}
 .load-title{margin:30px 0 8px;font-size:13px;font-weight:950;letter-spacing:.42em;color:#fff}
 .load-sub{font-size:10px;letter-spacing:.3em;color:#ff9a59;text-transform:uppercase;animation:blink 1.1s ease-in-out infinite}
-.load-track{width:190px;height:2px;margin-top:25px;background:#ffffff18;overflow:hidden;border-radius:9px}
-.load-track i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#ff6817,#ffd09a);box-shadow:0 0 14px #ff6817;animation:loadBar 1.35s ease-in-out infinite}
+.load-track{width:min(260px,70vw);height:4px;margin-top:22px;background:#ffffff18;overflow:hidden;border-radius:9px}.load-track i{display:block;width:0%;height:100%;background:linear-gradient(90deg,#ff6817,#ffd09a);box-shadow:0 0 14px #ff6817;border-radius:9px;transition:width .16s linear}
+.load-percent{margin-top:10px;color:#f5c49e;font:800 11px ui-monospace,monospace;letter-spacing:.16em}.load-status{min-height:14px;margin-top:15px;color:#8f8177;font:700 9px ui-monospace,monospace;letter-spacing:.16em}.load-meta{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;color:#766b63;font:800 9px ui-monospace,monospace;letter-spacing:.16em}.replay-intro{margin:18px auto 0;padding:9px 13px;border:1px solid #ffffff1c;border-radius:8px;background:#ffffff06;color:#b5a49a;font-size:9px;font-weight:800;letter-spacing:.14em;cursor:pointer;transition:.2s}.replay-intro:hover{border-color:#ff8b4c88;color:#ffb17b;background:#ff74100d}
 @keyframes loadFade{from{opacity:0}to{opacity:1}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes logoSpin{0%{transform:rotate(0) scale(.92)}50%{transform:rotate(180deg) scale(1.04)}100%{transform:rotate(360deg) scale(.92)}}
 @keyframes loadPulse{50%{box-shadow:0 0 0 17px #ff761008,0 0 85px #ff671b80,inset 0 0 35px #ff671b35}}
 @keyframes blink{50%{opacity:.42}}
-@keyframes loadBar{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@keyframes loadBar{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}@keyframes particleFloat{0%,100%{transform:translate3d(0,0,0);opacity:.25}50%{transform:translate3d(10px,-22px,0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#loadingScreen *{animation-duration:3s!important}}
 
 </style></head>
@@ -97,19 +99,30 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 <div class="rowline"><label class="remember"><input type="checkbox" id="remember"> Beni hatırla</label><a href="#" id="forgot">Şifremi unuttum?</a></div>
 <button class="btn submit" id="submitBtn" type="submit">GİRİŞ YAP&nbsp; →</button><div class="notice" id="notice"></div>
 </form><p class="switch" id="switchText">Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a></p>
-<div class="foot">SECURE ACCESS · CFACEIT</div>
+<button class="replay-intro" id="replayIntro" type="button">↶ &nbsp; TANITIMI TEKRAR GÖR</button><div class="foot">SECURE ACCESS · CFACEIT</div>
 </section></section></main>
 <div id="loadingScreen" aria-live="polite" aria-label="CFaceit yükleniyor">
-  <div class="load-content">
+  <div class="load-orbit"></div><div class="load-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="load-content">
     <div class="load-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 25h43L45 40H27l-7 20h27L38 76H12L3 61l9-29Z" fill="#e9edf1"/><path d="M55 25h42L89 40H69l-5 12h22L77 67H59l-4 9H36l9-24Z" fill="#ff741c"/></svg></div>
     <div class="load-title">CFACEIT</div><div class="load-sub">LOADING...</div>
-    <div class="load-track"><i></i></div>
+    <div class="load-track"><i id="loadProgress"></i></div><div class="load-percent" id="loadPercent">0%</div><div class="load-status" id="loadStatus">INITIALIZING ARENA...</div>
   </div>
+  <div class="load-meta"><span>CFACEIT CLIENT</span><span>VERSION 2.0</span><span id="systemState">SYSTEM STARTING</span></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),accepted=$('accepted'),enter=$('enterBtn');let mode='login';
 accepted.addEventListener('change',()=>{enter.disabled=!accepted.checked;$('hint').textContent=accepted.checked?'Hazırsın. Arenaya geçebilirsin.':'Devam etmek için kabul kutucuğunu işaretle.'});
-enter.addEventListener('click',()=>{if(!accepted.checked)return;enter.disabled=true;$('loadingScreen').classList.add('active');try{localStorage.setItem('cf_welcome_ok','1')}catch(e){}window.setTimeout(()=>{$('loadingScreen').classList.remove('active');$('loadingScreen').style.display='none';$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid';enter.disabled=false},2400)});
+let loadingTimer=null;
+const loadMessages=[{at:0,text:'INITIALIZING ARENA...'},{at:22,text:'CONNECTING TO C-FACEIT...'},{at:48,text:'PREPARING YOUR PROFILE...'},{at:76,text:'SYNCING COMPETITIVE INTERFACE...'},{at:96,text:'WELCOME TO THE ARENA.'}];
+function startLoading(){
+ enter.disabled=true;const overlay=$('loadingScreen'),bar=$('loadProgress'),pct=$('loadPercent'),status=$('loadStatus'),system=$('systemState');
+ overlay.style.display='grid';overlay.classList.add('active');let lastMessage='';bar.style.width='0%';pct.textContent='0%';status.textContent=loadMessages[0].text;system.textContent='SYSTEM STARTING';
+ const started=Date.now(),duration=3600;if(loadingTimer)clearInterval(loadingTimer);
+ loadingTimer=setInterval(()=>{const progress=Math.min(100,Math.round((Date.now()-started)/duration*100));bar.style.width=progress+'%';pct.textContent=progress+'%';const current=[...loadMessages].reverse().find(m=>progress>=m.at)||loadMessages[0];if(current.text!==lastMessage){status.textContent=current.text;lastMessage=current.text}
+ if(progress>=100){clearInterval(loadingTimer);loadingTimer=null;system.textContent='SYSTEM ONLINE';setTimeout(()=>{overlay.classList.remove('active');overlay.style.display='none';$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid';enter.disabled=false},450)}},35);
+}
+enter.addEventListener('click',()=>{if(!accepted.checked)return;try{localStorage.setItem('cf_welcome_ok','1')}catch(e){}startLoading()});
+$('replayIntro').addEventListener('click',()=>{try{localStorage.removeItem('cf_welcome_ok')}catch(e){}accepted.checked=false;enter.disabled=true;$('hint').textContent='Devam etmek için kabul kutucuğunu işaretle.';$('loginScreen').style.display='none';$('welcomeScreen').style.display='grid';window.scrollTo({top:0,behavior:'smooth'})});
 try{if(localStorage.getItem('cf_welcome_ok')==='1'){$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid'}}catch(e){}
 function setMode(next){mode=next;const reg=mode==='register';$('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);$('nameField').style.display=reg?'block':'none';$('formTitle').textContent=reg?'Oyuncu, aramıza katıl.':'Tekrar hoş geldin.';$('formSub').textContent=reg?'Hesabını oluştur ve rekabete katıl.':'Hesabına giriş yap ve arenaya dön.';$('submitBtn').textContent=reg?'HESAP OLUŞTUR  →':'GİRİŞ YAP  →';$('password').autocomplete=reg?'new-password':'current-password';$('switchText').innerHTML=reg?'Zaten hesabın var mı? <a href="#" id="switchLink">Giriş yap</a>':'Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a>'; $('switchLink').addEventListener('click',e=>{e.preventDefault();setMode(reg?'login':'register')});$('notice').style.display='none';}
 $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));$('switchLink').addEventListener('click',e=>{e.preventDefault();setMode('register')});
