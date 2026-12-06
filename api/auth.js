@@ -114,7 +114,11 @@ module.exports = async function handler(req, res) {
   }
 
   const url = new URL(req.url, "https://cfaceit.invalid");
-  const action = req.method === "GET" ? (url.searchParams.get("action") || "me") : (req.body?.action || "");
+  let body = req.body || {};
+  if (req.method === "POST" && typeof body === "string") {
+    try { body = JSON.parse(body || "{}"); } catch { return send(res, 400, { error: "Geçersiz JSON isteği." }); }
+  }
+  const action = req.method === "GET" ? (url.searchParams.get("action") || "me") : (body.action || "");
   let client;
 
   try {
@@ -137,7 +141,6 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method !== "POST") return send(res, 400, { error: "Unsupported action." });
-    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
     if (!["register", "login", "logout"].includes(action)) return send(res, 400, { error: "Unknown action." });
