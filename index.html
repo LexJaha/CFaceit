@@ -1,74 +1,57 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070707">
-<title>CFaceit — Compete Without Limits</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070707">
+<title>CFaceit — Enter the Arena</title>
 <style>
-:root{color-scheme:dark;--orange:#ff6a00;--gold:#ffb12b;--muted:#a6a6a6}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050505;color:#f5f5f5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 34%,#a83b101c,transparent 42%),linear-gradient(120deg,transparent 35%,#ff6a0008 50%,transparent 65%);z-index:-1}
-.grain{position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
-.welcome{min-height:100svh;display:grid;place-items:center;padding:34px 18px;position:relative}
-.panel{width:min(100%,760px);text-align:center;position:relative;padding:clamp(28px,6vw,58px);border:1px solid #ffffff16;border-radius:26px;background:linear-gradient(145deg,#151515ed,#090909f5);box-shadow:0 30px 100px #000b,0 0 70px #ff6a000d;animation:rise .85s cubic-bezier(.2,.8,.2,1) both}
-.panel:before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(130deg,#ff9b35aa,#ffffff12 32%,transparent 65%,#ff5b00aa);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.logo{width:122px;height:122px;margin:0 auto 20px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 22px #ff69004d)}
-.logo:before{content:"";position:absolute;inset:5px;border:1px solid #ff8b32a6;transform:rotate(45deg);border-radius:25px;box-shadow:0 0 28px #ff650033,inset 0 0 24px #ff65001c}
-.logo svg{width:100%;height:100%;position:relative}
-.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#ff9a43;font-weight:800}
-h1{font-size:clamp(38px,8vw,66px);letter-spacing:-.055em;line-height:1;margin:13px 0 15px;font-weight:950}
-h1 span{background:linear-gradient(100deg,#fff 12%,#ffb04d 48%,#ff5b00 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:570px;margin:0 auto;color:#c2c2c2;font-size:clamp(14px,2.4vw,17px);line-height:1.8}
-.rule{height:1px;width:100%;margin:30px 0;background:linear-gradient(90deg,transparent,#ff751e66,transparent)}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
-.feature{padding:16px 14px;border:1px solid #ffffff12;background:#ffffff05;border-radius:14px}
-.feature b{display:block;font-size:13px;margin-bottom:6px;color:#f5f5f5}.feature small{color:#999;line-height:1.5;font-size:11px}
-.mark{color:var(--orange);font-size:19px;margin-bottom:8px}
-.terms{display:flex;align-items:flex-start;gap:12px;text-align:left;margin:27px auto 18px;max-width:560px;padding:15px 16px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff06;cursor:pointer}
-.terms input{appearance:none;flex:0 0 19px;width:19px;height:19px;margin:1px 0 0;border:1px solid #777;border-radius:5px;background:#0b0b0b;cursor:pointer;position:relative}
-.terms input:checked{background:var(--orange);border-color:var(--orange)}.terms input:checked:after{content:"✓";position:absolute;inset:-1px;color:#111;font-weight:1000;text-align:center;font-size:15px}
-.terms span{font-size:13px;line-height:1.6;color:#bdbdbd}.terms strong{color:#fff}
-button{width:min(100%,360px);border:0;border-radius:12px;padding:17px 24px;background:linear-gradient(100deg,#ff9a26,#ff5a00);color:#160b04;font-size:13px;font-weight:950;letter-spacing:.17em;cursor:pointer;box-shadow:0 9px 30px #ff65002b;transition:transform .2s,filter .2s,opacity .2s}
-button:disabled{cursor:not-allowed;filter:grayscale(1);opacity:.35;box-shadow:none}button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.1)}
-.hint{font-size:11px;color:#666;margin:12px 0 0}.footer{margin-top:25px;color:#575757;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-#app{display:none;min-height:100svh;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:18px 0;border-bottom:1px solid #ffffff17}.brand{font-weight:950;letter-spacing:.08em}.brand span{color:var(--orange)}.status{color:#999;font-size:12px}.hero{max-width:1100px;margin:13vh auto 0}.hero h2{font-size:clamp(38px,8vw,76px);line-height:1.02;letter-spacing:-.05em;margin:14px 0}.hero p{color:#aaa;max-width:540px;line-height:1.8}.tag{display:inline-block;border:1px solid #ff782e66;border-radius:99px;padding:8px 12px;color:#ff9a43;font-size:11px;letter-spacing:.14em}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{50%{filter:drop-shadow(0 0 30px #ff690077)}}
-@media(max-width:600px){.panel{padding:30px 19px}.features{grid-template-columns:1fr}.feature{display:flex;gap:12px;align-items:center}.mark{margin:0}.logo{width:104px;height:104px}.eyebrow{letter-spacing:.22em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</head>
+:root{--orange:#ff6817;--amber:#ffad45;--muted:#929292}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#050505;color:#f5f5f5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#9c310d30,transparent 35%),radial-gradient(ellipse at 90% 80%,#ff6a0018,transparent 34%),#050505}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(black,transparent 90%)}
+.screen{min-height:100svh;display:grid;place-items:center;padding:28px 16px}.card{width:min(100%,820px);border:1px solid #ffffff19;border-radius:25px;background:linear-gradient(145deg,#171717f5,#090909f7);box-shadow:0 35px 110px #000c,0 0 80px #ff650014;position:relative;overflow:hidden;animation:enter .7s ease both}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--orange),#ffd18a,transparent)}
+.welcome{padding:48px;text-align:center}.logo{width:90px;height:90px;margin:0 auto 23px;display:grid;place-items:center;border:1px solid #ff812d99;transform:rotate(45deg);border-radius:22px;box-shadow:0 0 35px #ff65002c,inset 0 0 25px #ff650019}.logo svg{width:76px;height:76px;transform:rotate(-45deg)}
+.kicker{color:#ff9a54;font-size:10px;font-weight:900;letter-spacing:.32em;text-transform:uppercase}h1{font-size:clamp(38px,7vw,64px);line-height:.98;letter-spacing:-.06em;margin:16px 0}h1 span,.accent{background:linear-gradient(100deg,#fff 10%,#ffc078 48%,#ff5a0a);color:transparent;background-clip:text}
+.desc{max-width:590px;margin:0 auto;color:#b9b9b9;line-height:1.8;font-size:15px}.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}.perk{padding:15px 10px;border:1px solid #ffffff13;border-radius:13px;background:#ffffff05}.perk b{display:block;font-size:12px;margin-bottom:5px}.perk small{font-size:10px;color:#929292;line-height:1.5}
+.accept{display:flex;gap:11px;align-items:flex-start;text-align:left;max-width:540px;margin:0 auto 18px;padding:14px;border:1px solid #ffffff18;border-radius:12px;color:#aaa;font-size:12px;line-height:1.6;cursor:pointer}.accept input{accent-color:var(--orange);width:17px;height:17px;flex:none}.accept strong{color:white}
+.btn{width:100%;border:0;border-radius:11px;padding:16px 20px;background:linear-gradient(100deg,#ffae4c,#ff5b0a);color:#170b04;font-size:12px;font-weight:950;letter-spacing:.2em;cursor:pointer;transition:.2s}.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px)}.btn:disabled{opacity:.32;filter:grayscale(1);cursor:not-allowed}.welcome .btn{max-width:360px}.hint{color:#777;font-size:11px;margin:12px 0 0}.foot{margin-top:28px;color:#555;font-size:9px;letter-spacing:.25em}
+.login{display:none;grid-template-columns: .92fr 1.08fr;min-height:590px}.visual{padding:40px 34px;background:linear-gradient(155deg,#21140e,#0d0d0d 70%);border-right:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.visual:after{content:"CF";position:absolute;bottom:35px;left:-20px;font-size:180px;font-weight:1000;letter-spacing:-.12em;color:#ff74100b}.brand{font-weight:1000;letter-spacing:.13em;font-size:14px}.brand span{color:var(--orange)}.visual h2{font-size:clamp(35px,5vw,54px);letter-spacing:-.06em;line-height:.98;margin:0 0 16px}.visual p{color:#a7a7a7;font-size:13px;line-height:1.8;max-width:270px}.live{display:flex;align-items:center;gap:9px;color:#aaa;font-size:10px;letter-spacing:.12em}.dot{width:7px;height:7px;background:#ff7b26;border-radius:50%;box-shadow:0 0 12px #ff7b26}
+.formside{padding:48px clamp(25px,5vw,54px);display:flex;flex-direction:column;justify-content:center}.formside h3{font-size:30px;letter-spacing:-.04em;margin:0 0 8px}.sub{color:#888;font-size:12px;margin:0 0 27px}.tabs{display:flex;padding:4px;background:#ffffff08;border:1px solid #ffffff12;border-radius:10px;margin-bottom:24px}.tabs button{flex:1;padding:10px;border:0;border-radius:7px;background:transparent;color:#888;font-weight:800;font-size:11px;cursor:pointer}.tabs button.active{background:#ff741c1c;color:#ff9a53;box-shadow:inset 0 0 0 1px #ff741c42}
+.field{display:block;margin:0 0 16px}.field span{display:block;font-size:10px;color:#aaa;font-weight:800;letter-spacing:.1em;margin:0 0 8px}.field input{width:100%;padding:14px 14px;border:1px solid #ffffff1b;border-radius:9px;background:#0b0b0b;color:#fff;outline:none;font:inherit;font-size:13px;transition:.2s}.field input:focus{border-color:#ff7b35;box-shadow:0 0 0 3px #ff72151a}.passwrap{position:relative}.passwrap input{padding-right:65px}.reveal{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#ff9b54;font-size:10px;font-weight:800;cursor:pointer}.rowline{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px;font-size:11px;color:#999}.remember{display:flex;gap:7px;align-items:center}.remember input{accent-color:var(--orange)}a{color:#ff9850;text-decoration:none}a:hover{text-decoration:underline}.submit{margin-top:4px}.switch{text-align:center;color:#777;font-size:11px;margin:20px 0 0}.notice{display:none;margin-top:14px;padding:11px;border:1px solid #ff87354a;border-radius:9px;background:#ff72100d;color:#ffc18f;font-size:11px;line-height:1.5}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){.welcome{padding:30px 20px}.perks{grid-template-columns:1fr}.perk{display:flex;justify-content:space-between;text-align:left;gap:10px}.login{grid-template-columns:1fr}.visual{min-height:190px;padding:25px}.visual h2{font-size:35px}.visual p{max-width:380px;margin:0}.visual:after{font-size:120px;bottom:-5px}.formside{padding:32px 24px}.card{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
 <body>
-<div class="grain"></div>
-<main class="welcome" id="welcome">
-<section class="panel" aria-labelledby="title">
-<div class="logo" aria-label="CF logo">
-<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9299a2"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd06c"/><stop offset="1" stop-color="#ff4d00"/></linearGradient></defs><path d="M60 8 68 22 84 18 81 34 98 42 84 53 91 69 72 68 60 84 48 68 29 69 36 53 22 42 39 34 36 18 52 22Z" fill="none" stroke="#ff8b2d" stroke-width="2"/><path d="M19 47 55 47 48 61 34 61 29 76 48 76 42 91 16 91 8 78 17 54Z" fill="url(#c)" stroke="#fff" stroke-width="1.5"/><path d="M65 47H108L101 61H79L76 68H98L91 82H69L65 91H47L55 70Z" fill="url(#f)" stroke="#ffb34f" stroke-width="1.5"/></svg>
-</div>
-<div class="eyebrow">Welcome to the competitive arena</div>
-<h1 id="title">BUILT TO <span>COMPETE.</span></h1>
-<p class="lead">Burası sadece maç bulduğun bir yer değil. Becerini ortaya koyduğun, takımınla mücadele ettiğin ve her karşılaşmada seviyeni kanıtladığın yeni rekabet alanın: <strong>CFaceit.</strong></p>
-<div class="rule"></div>
-<div class="features">
-<div class="feature"><div class="mark">✦</div><div><b>ADİL REKABET</b><small>Dengeli eşleşmeler ve rekabet odaklı maç deneyimi.</small></div></div>
-<div class="feature"><div class="mark">⌁</div><div><b>TAKIM RUHU</b><small>Takımını kur, birlikte mücadele et ve geliş.</small></div></div>
-<div class="feature"><div class="mark">◆</div><div><b>RANK YOLCULUĞU</b><small>Performansını takip et, hedeflerine adım adım ilerle.</small></div></div>
-</div>
-<label class="terms"><input id="accept" type="checkbox"><span><strong>Okudum ve kabul ediyorum.</strong><br>Topluluk kurallarına uymayı, diğer oyunculara saygılı davranmayı ve platformu adil oyun amacıyla kullanmayı kabul ediyorum.</span></label>
-<button id="continue" type="button" disabled>DEVAM ET <span aria-hidden="true">→</span></button>
-<p class="hint" id="hint">Devam etmek için önce kutucuğu işaretle.</p>
-<div class="footer">CFACEIT · PLAY FAIR · COMPETE HARD</div>
-</section>
-</main>
-<main id="app">
-<header class="top"><div class="brand">C<span>F</span>ACEIT</div><div class="status">COMPETITIVE PLATFORM</div></header>
-<section class="hero"><span class="tag">WELCOME TO CFACEIT</span><h2>YOUR MATCH.<br><span style="color:#ff741d">YOUR LEGACY.</span></h2><p>Karşılama tamamlandı. CFaceit platformunun ana sayfası için sonraki geliştirme aşamasına geçiyoruz.</p></section>
-</main>
+<main class="screen" id="welcomeScreen"><section class="card welcome">
+<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 25h43L45 40H27l-7 20h27L38 76H12L3 61l9-29Z" fill="#e9edf1"/><path d="M55 25h42L89 40H69l-5 12h22L77 67H59l-4 9H36l9-24Z" fill="#ff741c"/></svg></div>
+<div class="kicker">The competitive arena starts here</div><h1>BUILT TO <span>COMPETE.</span></h1>
+<p class="desc">Her maç bir meydan okuma. Takımını kur, yeteneğini göster ve rekabetin bir parçası ol. CFaceit; oyuncuları adil, düzenli ve rekabetçi bir ortamda buluşturmak için tasarlanıyor.</p>
+<div class="perks"><div class="perk"><b>✦ ADİL REKABET</b><small>Dengeli eşleşme hedefi.</small></div><div class="perk"><b>⌁ TAKIM RUHU</b><small>Birlikte oyna, birlikte geliş.</small></div><div class="perk"><b>◆ RANK YOLCULUĞU</b><small>Performansını takip et.</small></div></div>
+<label class="accept"><input id="accepted" type="checkbox"><span><strong>Okudum ve kabul ediyorum.</strong><br>Topluluk kurallarına uymayı ve diğer oyunculara saygılı davranmayı kabul ediyorum.</span></label>
+<button class="btn" id="enterBtn" disabled>ARENA'YA GİR&nbsp; →</button><p class="hint" id="hint">Devam etmek için kabul kutucuğunu işaretle.</p><div class="foot">CFACEIT · PLAY FAIR · COMPETE HARD</div>
+</section></main>
+<main class="screen" id="loginScreen" style="display:none"><section class="card login" style="display:grid">
+<aside class="visual"><div class="brand">C<span>F</span>ACEIT</div><div><div class="kicker">No excuses. Just skill.</div><h2>YOUR GAME.<br><span class="accent">YOUR LEGACY.</span></h2><p>Rekabetin yeni adresine hoş geldin. Giriş yap ve kendi yolculuğunu başlat.</p></div><div class="live"><i class="dot"></i> COMPETITIVE PLATFORM</div></aside>
+<section class="formside"><div class="kicker">PLAYER ACCESS</div><h3 id="formTitle">Tekrar hoş geldin.</h3><p class="sub" id="formSub">Hesabına giriş yap ve arenaya dön.</p>
+<div class="tabs"><button class="active" id="loginTab" type="button">GİRİŞ YAP</button><button id="registerTab" type="button">HESAP OLUŞTUR</button></div>
+<form id="authForm">
+<label class="field" id="nameField" style="display:none"><span>OYUNCU ADI</span><input id="playerName" autocomplete="nickname" placeholder="Oyuncu adın"></label>
+<label class="field"><span>E-POSTA</span><input id="email" type="email" autocomplete="email" placeholder="ornek@mail.com" required></label>
+<label class="field"><span>ŞİFRE</span><div class="passwrap"><input id="password" type="password" autocomplete="current-password" placeholder="Şifren" minlength="8" required><button class="reveal" id="reveal" type="button">GÖSTER</button></div></label>
+<div class="rowline"><label class="remember"><input type="checkbox" id="remember"> Beni hatırla</label><a href="#" id="forgot">Şifremi unuttum?</a></div>
+<button class="btn submit" id="submitBtn" type="submit">GİRİŞ YAP&nbsp; →</button><div class="notice" id="notice"></div>
+</form><p class="switch" id="switchText">Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a></p>
+<div class="foot">SECURE ACCESS · CFACEIT</div>
+</section></section></main>
 <script>
-const check=document.getElementById('accept'),btn=document.getElementById('continue'),hint=document.getElementById('hint');
-check.addEventListener('change',()=>{btn.disabled=!check.checked;hint.textContent=check.checked?'Hazırsın. CFaceit dünyasına geçebilirsin.':'Devam etmek için önce kutucuğu işaretle.'});
-btn.addEventListener('click',()=>{if(!check.checked)return;try{localStorage.setItem('cfaceit_welcome_accepted','1')}catch(e){}document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='block';window.scrollTo(0,0)});
-try{if(localStorage.getItem('cfaceit_welcome_accepted')==='1'){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='block'}}catch(e){}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id),accepted=$('accepted'),enter=$('enterBtn');let mode='login';
+accepted.addEventListener('change',()=>{enter.disabled=!accepted.checked;$('hint').textContent=accepted.checked?'Hazırsın. Arenaya geçebilirsin.':'Devam etmek için kabul kutucuğunu işaretle.'});
+enter.addEventListener('click',()=>{if(!accepted.checked)return;try{localStorage.setItem('cf_welcome_ok','1')}catch(e){}$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid'});
+try{if(localStorage.getItem('cf_welcome_ok')==='1'){$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid'}}catch(e){}
+function setMode(next){mode=next;const reg=mode==='register';$('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);$('nameField').style.display=reg?'block':'none';$('formTitle').textContent=reg?'Oyuncu, aramıza katıl.':'Tekrar hoş geldin.';$('formSub').textContent=reg?'Hesabını oluştur ve rekabete katıl.':'Hesabına giriş yap ve arenaya dön.';$('submitBtn').textContent=reg?'HESAP OLUŞTUR  →':'GİRİŞ YAP  →';$('password').autocomplete=reg?'new-password':'current-password';$('switchText').innerHTML=reg?'Zaten hesabın var mı? <a href="#" id="switchLink">Giriş yap</a>':'Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a>'; $('switchLink').addEventListener('click',e=>{e.preventDefault();setMode(reg?'login':'register')});$('notice').style.display='none';}
+$('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));$('switchLink').addEventListener('click',e=>{e.preventDefault();setMode('register')});
+$('reveal').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('reveal').textContent=p.type==='password'?'GÖSTER':'GİZLE'});
+$('forgot').addEventListener('click',e=>{e.preventDefault();$('notice').textContent='Şifre sıfırlama için e-posta servisi henüz bağlanmadı.';$('notice').style.display='block'});
+$('authForm').addEventListener('submit',e=>{e.preventDefault();$('notice').textContent='Giriş/kayıt arayüzü hazır. Gerçek hesap doğrulaması için güvenli kimlik doğrulama servisi henüz bağlanmadı; bu form şu anda hesap açmaz veya oturum başlatmaz.';$('notice').style.display='block'});
+</script></body></html>
