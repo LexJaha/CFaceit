@@ -1,7 +1,5 @@
--- CFaceit custom authentication schema (PostgreSQL)
+-- CFaceit custom authentication schema (PostgreSQL 13+)
 -- Run this once against the DATABASE_URL connected to the Vercel project.
-
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE IF NOT EXISTS cf_users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
