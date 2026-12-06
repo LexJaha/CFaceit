@@ -56,6 +56,26 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 @media(max-width:680px){.welcome{padding:38px 22px}.logo{width:82px;height:82px}.logo svg{width:70px;height:70px}.login{min-height:auto}.visual{min-height:235px}}
 @media(hover:none){.perk:hover,.stat:hover{transform:none}}
 
+
+#loadingScreen{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:radial-gradient(ellipse at center,#251006 0%,#090604 42%,#020202 100%);overflow:hidden}
+#loadingScreen.active{display:grid;animation:loadFade .45s ease both}
+#loadingScreen:before,#loadingScreen:after{content:"";position:absolute;width:min(75vw,520px);aspect-ratio:1;border:1px solid #ff76251c;border-radius:50%;animation:orbit 9s linear infinite}
+#loadingScreen:after{width:min(58vw,390px);border-color:#ffb36b24;animation-direction:reverse;animation-duration:6s}
+.load-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.load-mark{width:112px;height:112px;display:grid;place-items:center;border:1px solid #ff9a59a6;border-radius:29px;background:linear-gradient(145deg,#ff8b3028,#ffffff05);box-shadow:0 0 0 10px #ff76100b,0 0 55px #ff671b55,inset 0 0 30px #ff671b20;animation:logoSpin 2.8s cubic-bezier(.55,.1,.35,.95) infinite,loadPulse 1.8s ease-in-out infinite}
+.load-mark svg{width:88px;height:88px}
+.load-title{margin:30px 0 8px;font-size:13px;font-weight:950;letter-spacing:.42em;color:#fff}
+.load-sub{font-size:10px;letter-spacing:.3em;color:#ff9a59;text-transform:uppercase;animation:blink 1.1s ease-in-out infinite}
+.load-track{width:190px;height:2px;margin-top:25px;background:#ffffff18;overflow:hidden;border-radius:9px}
+.load-track i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#ff6817,#ffd09a);box-shadow:0 0 14px #ff6817;animation:loadBar 1.35s ease-in-out infinite}
+@keyframes loadFade{from{opacity:0}to{opacity:1}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes logoSpin{0%{transform:rotate(0) scale(.92)}50%{transform:rotate(180deg) scale(1.04)}100%{transform:rotate(360deg) scale(.92)}}
+@keyframes loadPulse{50%{box-shadow:0 0 0 17px #ff761008,0 0 85px #ff671b80,inset 0 0 35px #ff671b35}}
+@keyframes blink{50%{opacity:.42}}
+@keyframes loadBar{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){#loadingScreen *{animation-duration:3s!important}}
+
 </style></head>
 <body>
 <main class="screen" id="welcomeScreen"><section class="card welcome">
@@ -79,10 +99,17 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 </form><p class="switch" id="switchText">Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a></p>
 <div class="foot">SECURE ACCESS · CFACEIT</div>
 </section></section></main>
+<div id="loadingScreen" aria-live="polite" aria-label="CFaceit yükleniyor">
+  <div class="load-content">
+    <div class="load-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 25h43L45 40H27l-7 20h27L38 76H12L3 61l9-29Z" fill="#e9edf1"/><path d="M55 25h42L89 40H69l-5 12h22L77 67H59l-4 9H36l9-24Z" fill="#ff741c"/></svg></div>
+    <div class="load-title">CFACEIT</div><div class="load-sub">LOADING...</div>
+    <div class="load-track"><i></i></div>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id),accepted=$('accepted'),enter=$('enterBtn');let mode='login';
 accepted.addEventListener('change',()=>{enter.disabled=!accepted.checked;$('hint').textContent=accepted.checked?'Hazırsın. Arenaya geçebilirsin.':'Devam etmek için kabul kutucuğunu işaretle.'});
-enter.addEventListener('click',()=>{if(!accepted.checked)return;try{localStorage.setItem('cf_welcome_ok','1')}catch(e){}$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid'});
+enter.addEventListener('click',()=>{if(!accepted.checked)return;enter.disabled=true;$('loadingScreen').classList.add('active');try{localStorage.setItem('cf_welcome_ok','1')}catch(e){}window.setTimeout(()=>{$('loadingScreen').classList.remove('active');$('loadingScreen').style.display='none';$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid';enter.disabled=false},2400)});
 try{if(localStorage.getItem('cf_welcome_ok')==='1'){$('welcomeScreen').style.display='none';$('loginScreen').style.display='grid'}}catch(e){}
 function setMode(next){mode=next;const reg=mode==='register';$('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);$('nameField').style.display=reg?'block':'none';$('formTitle').textContent=reg?'Oyuncu, aramıza katıl.':'Tekrar hoş geldin.';$('formSub').textContent=reg?'Hesabını oluştur ve rekabete katıl.':'Hesabına giriş yap ve arenaya dön.';$('submitBtn').textContent=reg?'HESAP OLUŞTUR  →':'GİRİŞ YAP  →';$('password').autocomplete=reg?'new-password':'current-password';$('switchText').innerHTML=reg?'Zaten hesabın var mı? <a href="#" id="switchLink">Giriş yap</a>':'Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a>'; $('switchLink').addEventListener('click',e=>{e.preventDefault();setMode(reg?'login':'register')});$('notice').style.display='none';}
 $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));$('switchLink').addEventListener('click',e=>{e.preventDefault();setMode('register')});
