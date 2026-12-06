@@ -122,9 +122,9 @@ h1{font-size:clamp(48px,8.5vw,88px);text-shadow:0 8px 55px #ff6a181c}
 <section class="formside"><div class="kicker">PLAYER ACCESS</div><h3 id="formTitle">Tekrar hoş geldin.</h3><p class="sub" id="formSub">Hesabına giriş yap ve arenaya dön.</p>
 <div class="tabs"><button class="active" id="loginTab" type="button">GİRİŞ YAP</button><button id="registerTab" type="button">HESAP OLUŞTUR</button></div>
 <form id="authForm">
-<label class="field" id="nameField" style="display:none"><span>OYUNCU ADI</span><input id="playerName" autocomplete="nickname" placeholder="Oyuncu adın"></label>
+<label class="field" id="nameField" style="display:none"><span>OYUNCU ADI</span><input id="playerName" autocomplete="nickname" placeholder="Oyuncu adın" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}"></label>
 <label class="field"><span>E-POSTA</span><input id="email" type="email" autocomplete="email" placeholder="ornek@mail.com" required></label>
-<label class="field"><span>ŞİFRE</span><div class="passwrap"><input id="password" type="password" autocomplete="current-password" placeholder="Şifren" minlength="8" required><button class="reveal" id="reveal" type="button">GÖSTER</button></div></label>
+<label class="field"><span>ŞİFRE</span><div class="passwrap"><input id="password" type="password" autocomplete="current-password" placeholder="Şifren" minlength="10" maxlength="128" required><button class="reveal" id="reveal" type="button">GÖSTER</button></div></label>
 <div class="rowline"><span>SECURE ACCOUNT ACCESS</span><a href="#" id="forgot">Şifremi unuttum?</a></div>
 <button class="btn submit" id="submitBtn" type="submit">GİRİŞ YAP&nbsp; →</button><div class="notice" id="notice"></div>
 </form><p class="switch" id="switchText">Henüz hesabın yok mu? <a href="#" id="switchLink">Hesap oluştur</a></p>
@@ -157,5 +157,37 @@ function setMode(next){mode=next;const reg=mode==='register';$('loginTab').class
 $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));$('switchLink').addEventListener('click',e=>{e.preventDefault();setMode('register')});
 $('reveal').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('reveal').textContent=p.type==='password'?'GÖSTER':'GİZLE'});
 $('forgot').addEventListener('click',e=>{e.preventDefault();$('notice').textContent='Şifre sıfırlama için e-posta servisi henüz bağlanmadı.';$('notice').style.display='block'});
-$('authForm').addEventListener('submit',e=>{e.preventDefault();$('notice').textContent='Arayüz testi başarılı. Gerçek hesap açma ve giriş işlemleri için güvenli kimlik doğrulama altyapısı henüz bağlanmadı. Bu form şu anda hesap oluşturmaz veya oturum açmaz.';$('notice').style.display='block'});
+function showNotice(message,success=false){
+ const n=$('notice');n.textContent=message;n.style.display='block';n.style.borderColor=success?'#48c78e66':'#ff87354a';n.style.background=success?'#48c78e12':'#ff72100d';n.style.color=success?'#a8f0cd':'#ffc18f';
+}
+function showSignedIn(user){
+ const n=$('notice');n.replaceChildren();n.style.display='block';n.style.borderColor='#48c78e66';n.style.background='#48c78e12';n.style.color='#a8f0cd';
+ const line=document.createElement('div');line.textContent='Oturum açık · '+user.playerName+' ('+user.email+')';n.appendChild(line);
+ const out=document.createElement('button');out.type='button';out.textContent='ÇIKIŞ YAP';out.style.cssText='margin-top:10px;padding:8px 12px;border:1px solid #48c78e66;border-radius:8px;background:#48c78e12;color:#a8f0cd;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer';
+ out.addEventListener('click',async()=>{out.disabled=true;try{const r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});if(!r.ok)throw new Error('Çıkış yapılamadı.');n.style.display='none';n.replaceChildren();$('password').value='';showNotice('Güvenli çıkış yapıldı.',true)}catch(e){showNotice(e.message||'Bağlantı hatası.');out.disabled=false}});
+ n.appendChild(out);
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!$('authForm').reportValidity())return;
+ const action=mode==='register'?'register':'login',button=$('submitBtn'),original=button.textContent;
+ const payload={action,email:$('email').value.trim(),password:$('password').value};
+ if(action==='register')payload.playerName=$('playerName').value.trim();
+ button.disabled=true;button.textContent='İŞLENİYOR...';
+ try{
+  const response=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({error:'Sunucu yanıtı okunamadı.'}));
+  if(!response.ok)throw new Error(data.error||'İşlem tamamlanamadı.');
+  $('password').value='';
+  if(data.user)showSignedIn(data.user);
+  else showNotice('İşlem tamamlandı.',true);
+ }catch(error){showNotice(error.message||'Sunucuya bağlanılamadı. Vercel API ve veritabanı ayarlarını kontrol et.')}
+ finally{button.disabled=false;button.textContent=original}
+});
+async function restoreSession(){
+ try{
+  const response=await fetch('/api/auth?action=me',{credentials:'same-origin',cache:'no-store'});
+  if(!response.ok)return;const data=await response.json();if(data.authenticated&&data.user)showSignedIn(data.user);
+ }catch(_){}
+}
+restoreSession();
 </script></body></html>
